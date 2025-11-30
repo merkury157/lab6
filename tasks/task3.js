@@ -9,7 +9,21 @@
 "Для заокруглення числа можна до десятих використовуйте .toFixed(1)"
 
 function addSuccessPercent(olympicRepresentation) {
-  // Ваш код
+  return olympicRepresentation.map(item => {
+    let percentFormatted;
+
+    if (item.athletes === 0) {
+      percentFormatted = '0%'; 
+    } else {
+      const percent = (item.medals / item.athletes) * 100;
+      percentFormatted = percent.toFixed(1) + '%'; 
+    }
+    
+    return {
+      ...item,
+      percentOfSuccess: percentFormatted
+    };
+  });
 }
 
 const olympicRepresentation = [

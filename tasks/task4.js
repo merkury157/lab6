@@ -3,7 +3,15 @@
 // Якщо це так, то фільтруємо машини по бренду і повертаємо ті, що найбільш економні.
 
 function getMostFuelEfficientCars(cars, brand) {
-  // Ваш код
+  const allCarsEfficient = cars.every(car => car.fuelConsumption < 6);
+
+  
+  if (allCarsEfficient) {
+    return cars
+      .filter(car => car.brand === brand) 
+      .sort((a, b) => a.fuelConsumption - b.fuelConsumption); 
+  }
+  return [];
 }
 
 // Приклад використання:
